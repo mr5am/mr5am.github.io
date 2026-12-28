@@ -462,7 +462,7 @@ function AboutSection({ name, mode, isDark }) {
   const sub = tx('rgba(255,255,255,0.25)','rgba(0,0,0,0.4)',isDark);
   const skills = [
     { en:'GAMES',          jp:'ゲーム',   sub:'Godot 4 · React · iPhone & Web' },
-    { en:'APPS',           jp:'アプリ',   sub:'React Native · SQLite · StoreKit' },
+    { en:'APPS',           jp:'アプリ',   sub:'Swift · React Native · StoreKit' },
     { en:'GENERATIVE ART', jp:'生成芸術', sub:'Canvas · GLSL · Three.js · p5.js' },
     { en:'ANIME / VIDEO',  jp:'アニメ',   sub:'AE · Blender · AI animation' },
     { en:'MUSIC',          jp:'音楽',     sub:'Suno · Generative composition' },
@@ -671,6 +671,7 @@ function GameCard({ game, cfg, isDark, index, onOpen }) {
       // dropping the card back to the hidden .rv state.
       className="rv game-card"
       data-hover={hov ? 'true' : undefined}
+      data-stage={isInDevelopment(game) ? 'development' : 'released'}
       role="button" tabIndex={0}
       aria-label={`${game.title}, ${game.status.toLowerCase()}. ${game.tagline} Open details`}
       onClick={open}
@@ -724,6 +725,12 @@ function GamesShowcase({ mode, isDark }) {
   const ref = useReveal();
   const [activeWork, setActiveWork] = useState(null);
   const heading = isDark ? '#f0ece4' : '#111';
+  // Released first, then what is still being built. Empty groups are skipped,
+  // so the section stays honest whichever way the list changes.
+  const gameGroups = [
+    { key:'released',    label:'OUT NOW',        jp:'配信中', items: GAMES.filter(g => !isInDevelopment(g)) },
+    { key:'development', label:'IN DEVELOPMENT', jp:'開発中', items: GAMES.filter(isInDevelopment) },
+  ].filter(g => g.items.length);
   return (
     <section id="games" className="anchor-target games-section" style={{
       padding:'96px 32px 84px',
@@ -747,13 +754,32 @@ function GamesShowcase({ mode, isDark }) {
           </div>
         </div>
         <p style={{ marginTop:14, maxWidth:640, fontFamily:'Space Mono', fontSize:11, lineHeight:1.9, color:'var(--fg-dim)' }}>
-          Games built solo from first sketch to store listing: cozy creature puzzles, satirical idle empires, pocket-sized digs into the deep, and more on the way.
+          Games built solo from first sketch to store listing: cozy creature puzzles, satirical idle empires, pocket-sized digs into the deep, an esports club sim, a sci-fi action roguelite, and more on the way.
         </p>
-        <div className="games-grid">
-          {GAMES.map((g, i) => (
-            <GameCard key={g.id} game={g} cfg={cfg} isDark={isDark} index={i} onOpen={setActiveWork} />
-          ))}
-        </div>
+        {gameGroups.map(group => (
+          <div key={group.key} className="games-group" role="group" aria-labelledby={`games-${group.key}`}>
+            <div className="games-group-head" style={{ borderColor:`${cfg.acc}26` }}>
+              <h3 id={`games-${group.key}`} className="games-group-title">
+                <span className="games-group-dot" data-stage={group.key} style={{ background:cfg.acc, boxShadow:`0 0 10px ${cfg.acc}` }} />
+                {group.label}
+              </h3>
+              <span className="games-group-jp" style={{ color:`${cfg.acc}66` }}>{group.jp}</span>
+              <span className="games-group-count">{String(group.items.length).padStart(2, '0')}</span>
+            </div>
+            <div className="games-grid">
+              {group.items.map(g => (
+                <GameCard key={g.id} game={g} cfg={cfg} isDark={isDark} index={GAMES.indexOf(g)} onOpen={setActiveWork} />
+              ))}
+              {group.key === 'development' && (
+                <div className="game-next" style={{ borderColor:`${cfg.acc}40` }} aria-hidden="true">
+                  <span className="game-next-plus" style={{ color:cfg.acc }}>+</span>
+                  <span className="game-next-title">NEXT GAME</span>
+                  <span className="game-next-sub">Already on the sketchpad.</span>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
       {activeWork && <ProjectOverlay work={activeWork} cfg={cfg} isDark={isDark} onClose={() => setActiveWork(null)} />}
     </section>

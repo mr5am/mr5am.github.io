@@ -110,6 +110,16 @@ const WORKS_RAW = [
     links:[{ label:'APP STORE ↗', href:'https://apps.apple.com/app/id6791074794' }, { label:'VISIT SITE ↗', href:'https://tarot-note.mr5am.com/' }],
     blurb:'A Traditional Chinese tarot journal for people who read for others. Every draw records who it was for, the spread, upright or reversed, and how it was read — then comes back by name months later. The deck is a real 3D object: shuffled by hand or on the table, cut, drawn, and turned one card at a time. Everything stays on the device; there is no account, no sync, and no tracking.' },
 
+  { id:14, title:'Realistic Keyboard', type:'iPhone & iPad Keyboard · Swift · UIKit', year:'2026', tag:'APP', jp:'リアルキーボード',
+    img:'assets/image/works/realistic-keyboard-wide.webp', icon:'assets/image/works/realistic-keyboard-icon.webp',
+    video:null, worlds:['core','bloom'],
+    status:'ON THE APP STORE', phase:'Version 1.3 · released December 2026',
+    tagline:'Keys that look, move and sound like real ones.',
+    platform:'iPhone · iPad', engine:'Swift · UIKit',
+    link:'https://realistickeyboard.mr5am.com/', linkLabel:'VISIT SITE ↗',
+    links:[{ label:'APP STORE ↗', href:'https://apps.apple.com/app/id6845948241' }, { label:'VISIT SITE ↗', href:'https://realistickeyboard.mr5am.com/' }],
+    blurb:'A system keyboard for iPhone and iPad whose keys look, move and sound like the real thing. Thirteen keyboards, four of them free: a 1970s desk calculator, a solid metal block that thocks, an oak tray whose botanical print grows while a key is held, buckling springs, typebars that ring a bell on return, neon tubes, porcelain that blooms as you press it. Each has its own sound and matching haptics, with autocorrect that knows where your thumbs landed. What you type stays on your device.' },
+
   /* ── Games in development ──────────────────────────────────────────────
      Real projects with live sites; more will be added over time. Extra fields, all optional:
        cover    — portrait store capture, used by the home "Now Building" cards
@@ -149,11 +159,34 @@ const WORKS_RAW = [
     link:'https://pocketdigger.mr5am.com/', linkLabel:'GAME SITE ↗',
     links:[{ label:'APP STORE ↗', href:'https://apps.apple.com/app/id6821752180' }, { label:'GAME SITE ↗', href:'https://pocketdigger.mr5am.com/' }],
     blurb:'Guide a small lamp-and-drill robot down from a surface workshop into a persistent, seeded underground: dig anywhere, light the dark with torches, dodge rockfall and cave critters, find relics and haul ore home for upgrades. Real-time tunnelling in the spirit of Terraria, a carry-it-home loop in the spirit of SteamWorld Dig, five regions with their own guardians, and a world that remembers every tunnel you cut.' },
+
+  /* In development: stage:'development' moves a game into the showcase's
+     second row. No store link until it is actually released. */
+  { id:15, title:'Clutch Club', type:'iPhone Game · Godot 4 · Esports Management', year:'2026', tag:'GAME', jp:'クラッチクラブ',
+    stage:'development',
+    img:'assets/image/works/clutch-club-wide.webp', cover:'assets/image/works/clutch-club-cover.webp', icon:'assets/image/works/clutch-club-icon.webp',
+    coverPos:'center 40%', video:null, worlds:['core','bloom'],
+    status:'IN DEVELOPMENT', phase:'First playable · first season free at launch',
+    tagline:'A cozy esports club sim for iPhone.',
+    platform:'iPhone', engine:'Godot 4.7',
+    link:'https://clutchclub.mr5am.com/', linkLabel:'GAME SITE ↗',
+    links:[{ label:'GAME SITE ↗', href:'https://clutchclub.mr5am.com/' }],
+    blurb:'Found a tiny esports club alone in one tired room, then grow it year by year: book paid work, train, enter cups and sign twenty-three rising stars, from old friends to an office cat and a ninja who cannot hide. Five games are fully simulated, from a 1v1 fighter and a real-time strategy duel to a 3v3 arena, a 5v5 MOBA and a tactical shooter, and you make the wild calls mid-match. Pixel art, original music, no ads and no timers.' },
+
+  { id:16, title:'Farwake', type:'iPhone Game · Godot 4 · Action Roguelite', year:'2026', tag:'GAME', jp:'ファーウェイク',
+    stage:'development',
+    img:'assets/image/works/farwake-wide.webp', cover:'assets/image/works/farwake-cover.webp', icon:'assets/image/works/farwake-icon.webp',
+    coverPos:'center 35%', video:null, worlds:['beyond','core'],
+    status:'IN DEVELOPMENT', phase:'Playable prototype · combat, story and cast in progress',
+    tagline:'Wake. Fight. Bring them home.',
+    platform:'iPhone', engine:'Godot 4.7',
+    blurb:'You wake in a cryo pod on an alien ark that has crossed the stars for centuries, seeding worlds and keeping the people it took asleep. A fast action roguelite built for touch: cut through the Cryo Deck, Arboretum, Engineering and Bridge with four weapons and grafted alien tech, light beacons on the worlds below, and wake six sleepers whose rooms grow each time you return. When every beacon sings, the gate opens once.' },
 ];
 
 /* Fixed showcase order for the home "Now Building" section. The archive
    shuffles per visit; the featured games should not. */
 const GAMES = WORKS_RAW.filter(w => w.tag === 'GAME');
+const isInDevelopment = w => w.stage === 'development';
 const WORKS = [...WORKS_RAW].sort((a,b) =>
   Math.sin(VISIT_SEED*a.id*9301+49297) - Math.sin(VISIT_SEED*b.id*9301+49297)
 );
